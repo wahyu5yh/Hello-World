@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hello World!!!</title>
+
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: #000;
+      }
+
+      .bg-slide {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        animation: fade 12s infinite;
+      }
+      .bg1 {
+        background-image: url("mem.jpg");
+        animation-delay: 0s;
+      }
+      .bg2 {
+        background-image: url("cyrene.jpg");
+        animation-delay: 4s;
+      }
+      .bg3 {
+        background-image: url("demiurge.jpg");
+        animation-delay: 8s;
+      }
+
+      @keyframes fade {
+        0% {
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        30% {
+          opacity: 1;
+        }
+        40% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      #playBtn {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        backdrop-filter: blur(5px);
+        transition: 0.3s;
+      }
+
+      #playBtn:hover {
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      .floating {
+        position: absolute;
+        color: white;
+        font-size: 22px;
+        animation: floatAnim 6s linear infinite;
+        opacity: 0;
+        pointer-events: none;
+        font-weight: bold;
+      }
+
+      @keyframes floatAnim {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120px);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-slide bg1"></div>
+    <div class="bg-slide bg2"></div>
+    <div class="bg-slide bg3"></div>
+
+    <button id="playBtn">Putar Musik</button>
+    <audio
+      id="musik"
+      src="Ripples of Past Reverie (English Ver.) [I7MNqnkTRKc].mp3"
+    ></audio>
+
+    <script>
+      /* ---- MUSIC BUTTON ---- */
+      const btn = document.getElementById("playBtn");
+      const musik = document.getElementById("musik");
+      let playing = false;
+
+      btn.addEventListener("click", () => {
+        if (!playing) {
+          musik.play();
+          btn.textContent = "Hentikan Musik";
+          playing = true;
+        } else {
+          musik.pause();
+          btn.textContent = "Putar Musik";
+          playing = false;
+        }
+      });
+
+      const words = [
+        "Hello World!",
+        "Halo Dunia!",
+        "こんにちは世界!",
+        "مرحبا بالعالم!",
+        "你好世界!",
+        "Hallo Welt!",
+        "안녕하세요 세상!",
+        "Bonjour le monde!",
+        "Olá mundo!",
+        "Привет, мир!",
+      ];
+
+      function createFloatingText() {
+        const span = document.createElement("span");
+        span.className = "floating";
+        span.textContent = words[Math.floor(Math.random() * words.length)];
+
+        span.style.left = Math.random() * window.innerWidth + "px";
+        span.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(span);
+
+        setTimeout(() => {
+          span.remove();
+        }, 6000);
+      }
+
+      setInterval(createFloatingText, 1500);
+    </script>
+  </body>
+</html>
